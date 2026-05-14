@@ -412,6 +412,12 @@
       <a href="#c4m3">M3: Events &amp; actions</a>
     </li>
     <li>
+      <div class="pillar pillar-ai">Course 6 · AI &amp; Automation</div>
+      <a href="#c6m1">M1: Semantic Search</a>
+      <a href="#c6m2">M2: AIP Logic for RAG</a>
+      <a href="#c6m3">M3: Automating</a>
+    </li>
+    <li>
       <div class="pillar pillar-ai">Week 3 live · AI</div>
       <a href="#aip-logic">AIP Logic functions</a>
       <a href="#aip-agents">AIP Agents</a>
@@ -461,8 +467,8 @@
     <tr><td>3 (May 12/14)</td><td>Configuring AIP Agents · AIP Logic functions and Actions · human-in-the-loop best practices</td><td>Course #6 (AI &amp; Automation)</td></tr>
   </table>
 
-  <div class="gotcha">
-    <strong>You haven't uploaded courses #5 and #6.</strong> #5 is "Checkpoint" (likely a review/practice deck — high-yield for the test) and #6 is "AI &amp; Automation" (covers AIP Logic, Agents, and HITL — directly tested). Before test day, get those PDFs and re-cross-reference. This playbook covers Courses 1–4 plus reconstructed AIP/HITL content based on standard Foundry doctrine.
+  <div class="why">
+    <strong>Course 6 (AI &amp; Automation) is now covered in the playbook</strong> — three modules: Semantic Search, AIP Logic for RAG, Automating. <strong>Course 5 (Checkpoint) is still outstanding.</strong> #5 is a course review/practice deck — high-yield for the test. Pull it before test day if you can. The Week 3 live-session sections (AIP Logic, AIP Agents, HITL) are still useful as supplementary doctrine.
   </div>
 
   <h3>Three pillars of evaluation in this fellowship</h3>
@@ -485,7 +491,7 @@
     <tr><td>Tue</td><td>5/12</td><td>Course 2 (Pipeline Builder + Orchestration). Drill Health vs. Expectations. Attend live session — Week 3 starts.</td><td>60 min + live</td></tr>
     <tr><td>Wed</td><td>5/13</td><td>Course 3 (Object Types, Link Types, Action Types). The Ontology section is where most points are won or lost. Review your DON TIA Ontology — it's a free reference manual.</td><td>90 min</td></tr>
     <tr><td>Thu</td><td>5/14</td><td>Course 4 (Workshop). Attend live session. Note what's emphasized.</td><td>60 min + live</td></tr>
-    <tr><td>Fri</td><td>5/15</td><td>AIP Logic + AIP Agents + HITL sections. <strong>Get courses #5 and #6 if possible.</strong></td><td>75 min</td></tr>
+    <tr><td>Fri</td><td>5/15</td><td>Course 6 (Semantic Search, AIP Logic for RAG, Automating) + supplementary Week 3 live sections. <strong>Get Course 5 if possible.</strong></td><td>90 min</td></tr>
     <tr><td>Sat</td><td>5/16</td><td>All best-practice sections (Project structure, Ontology BP, App BP). Re-do all self-quizzes with answers hidden — mark misses.</td><td>2 hours</td></tr>
     <tr><td>Sun</td><td>5/17</td><td>Re-read only the misses. Drill Exam Traps section. Memorize the 4 pillars diagram from scratch.</td><td>90 min</td></tr>
     <tr><td>Mon</td><td>5/18</td><td>Light review: Fast-Recall Vocab + Glossary. Sleep early.</td><td>30 min</td></tr>
@@ -1583,6 +1589,275 @@
   </details>
 </section>
 
+<!-- =================== COURSE 6 MODULE 1: SEMANTIC SEARCH =================== -->
+<section class="module" id="c6m1">
+  <h2><span class="tag tag-ai">Course 6 · M1</span> Prepare data for semantic search</h2>
+  <div class="module-meta">Embeddings · PDF parsing · Embedding Object Types — make text searchable by meaning, not keywords</div>
+
+  <h3>The core idea</h3>
+  <div class="concept ai">
+    Create <span class="term">embeddings</span> so you can search text by <em>meaning</em>, not just keywords. Embeddings turn text into numbers and place them on a "map of meaning." Texts with similar meaning sit closer together; that's what makes related information findable.
+  </div>
+
+  <h3>Where PDFs live (recap)</h3>
+  <div class="concept data">
+    PDFs are stored in <span class="term">Media Sets</span> — collections of files with a common schema (PDF, PNG, MP4). Media Sets are designed to work with unstructured data.
+  </div>
+
+  <h3>RAG, end to end</h3>
+  <table>
+    <tr><th>Step</th><th>What happens</th></tr>
+    <tr><td><strong>1. Retrieval</strong></td><td>System searches your documents for information relevant to the user's question</td></tr>
+    <tr><td><strong>2. Generation</strong></td><td>Retrieved information feeds additional context into the prompt</td></tr>
+    <tr><td><strong>3. Grounded answers</strong></td><td>Responses are based on actual documents, not just the model's training data</td></tr>
+  </table>
+
+  <h3>Parsing PDFs in Pipeline Builder — three modes</h3>
+  <table>
+    <tr><th>Transform</th><th>When to use</th></tr>
+    <tr><td><strong>Raw Text</strong></td><td>Machine-readable PDFs (text already extractable)</td></tr>
+    <tr><td><strong>OCR (Optical Character Recognition)</strong></td><td>Scans of PDFs or text inside images</td></tr>
+    <tr><td><strong>Layout Aware</strong></td><td>Extracting charts and tables (preserves spatial structure)</td></tr>
+  </table>
+
+  <div class="gotcha">Pick the wrong parser and you lose half the content. Layout Aware is the one to remember when the question is about charts/tables. OCR is the one for scanned docs.</div>
+
+  <h3>Why put embeddings in the Ontology?</h3>
+  <ul>
+    <li><strong>Link unstructured to structured data</strong> — connect text chunks from PDFs to the rest of your Ontology</li>
+    <li><strong>Enable semantic search</strong> — store vectors + metadata so you can search by meaning</li>
+    <li><strong>Reuse across workflows</strong> — power chatbots, document similarity, RAG pipelines without recomputing embeddings</li>
+    <li><strong>Simplify updates &amp; scaling</strong> — refresh embeddings, swap models, or add data sources easily</li>
+  </ul>
+
+  <h3>The Embedding Object Type — what it must contain</h3>
+  <table>
+    <tr><th>Property</th><th>Why it's required</th></tr>
+    <tr><td><strong>Embedding property</strong></td><td>Used to retrieve the correct text. Must be identified as an Embedding Property Type in Ontology Manager.</td></tr>
+    <tr><td><strong>Original (non-embedded) text</strong></td><td>What the model uses to generate responses. The embedding is for lookup; the text is for context.</td></tr>
+    <tr><td><strong>Primary key</strong></td><td>All Objects must have one</td></tr>
+    <tr><td><em>Page number (optional)</em></td><td>Helpful for source-checking — lets you cite the originating PDF page</td></tr>
+  </table>
+
+  <div class="gotcha">The Embedding property must be flagged as an Embedding Property Type in Ontology Manager — it's not enough to just store a vector. Without the flag, semantic search blocks won't recognize it.</div>
+
+  <div class="tia">For DON TIA, you could embed Marine Corps policy documents (MARADMINs, MCOs) and link them to the Skill Gap Object Type — then an AIP Logic function could surface relevant policy when reviewing a gap.</div>
+
+  <details class="quiz">
+    <summary>Self-check: 5 questions</summary>
+    <div class="qa">
+      <ol>
+        <li>What does an embedding do?<div class="ans">Turns text into numbers and places them on a "map of meaning" so similar-meaning text sits close together. Enables search by meaning, not just keywords.</div></li>
+        <li>Three PDF parsing transforms in Pipeline Builder?<div class="ans">Raw Text (machine-readable), OCR (scans), Layout Aware (charts/tables).</div></li>
+        <li>Three required properties on an Embedding Object Type?<div class="ans">Embedding property, original non-embedded text, primary key. Page number is optional but useful for source-checking.</div></li>
+        <li>Why put embeddings in the Ontology rather than a standalone vector DB?<div class="ans">To link unstructured to structured data, reuse across workflows, and simplify updates — same governance, same Object Set semantics.</div></li>
+        <li>Where do you mark a property as an Embedding Property Type?<div class="ans">Ontology Manager.</div></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<!-- =================== COURSE 6 MODULE 2: AIP LOGIC FOR RAG =================== -->
+<section class="module" id="c6m2">
+  <h2><span class="tag tag-ai">Course 6 · M2</span> AIP Logic for RAG</h2>
+  <div class="module-meta">No-code function builder with LLM support · Blocks · Semantic Search Block · Use LLM Block</div>
+
+  <h3>What AIP Logic is — the course definition</h3>
+  <div class="concept ai">
+    <span class="term">AIP Logic</span> is a no-code function builder with support for Large Language Models (LLMs). Functions transform <strong>Inputs</strong> and produce <strong>Outputs</strong>.
+  </div>
+
+  <h3>Two ways it gets used (memorize this framing)</h3>
+  <table>
+    <tr><th>Use pattern</th><th>What it does</th><th>Examples</th></tr>
+    <tr><td><strong>Automated Workflows</strong></td><td>Design logic functions that process data, trigger actions, and update ontology objects automatically</td><td>Auto-assign tasks, escalate alerts, update records</td></tr>
+    <tr><td><strong>LLM-Powered Decisions</strong></td><td>Use LLMs to interpret inputs and make context-aware recommendations</td><td>Classify requests, summarize reports, suggest next steps</td></tr>
+  </table>
+
+  <h3>Inputs AIP Logic accepts</h3>
+  <ul>
+    <li><strong>Primitives:</strong> Strings, Booleans, Floats, etc.</li>
+    <li><strong>Foundry-specific types:</strong> Objects, Object Lists, Object Sets</li>
+  </ul>
+
+  <h3>Outputs AIP Logic produces</h3>
+  <ul>
+    <li><strong>Primitives:</strong> Strings, Booleans, Floats</li>
+    <li><strong>Advanced data structures:</strong> Arrays, Structs</li>
+    <li><strong>Foundry-specific:</strong> Objects, Object Lists, Object Sets</li>
+    <li><strong>Ontology Edits</strong> — the function can directly modify the Ontology as its output</li>
+  </ul>
+
+  <h3>Blocks — the building units</h3>
+  <div class="concept ai">
+    AIP Logic functions are composed of <span class="term">Blocks</span>. Blocks can transform data, apply actions, and more. Different blocks expect different input types and produce different output types. A single function uses multiple blocks chained together.
+  </div>
+
+  <h3>The Semantic Search Block</h3>
+  <div class="concept ai">
+    Identifies the <strong>top n most semantically similar objects</strong> to a query.
+    <ul>
+      <li>Foundry translates the "query" into an embedding using the same model that was used on the text corpus</li>
+      <li>The block returns the n objects with the most similar embedding</li>
+      <li>Output is an <strong>Object Set</strong></li>
+    </ul>
+  </div>
+
+  <div class="gotcha">The query and the corpus must be embedded with the <em>same model</em>. If you swap embedding models on your corpus, you must re-embed everything — otherwise the "map of meaning" stops being consistent and search results degrade silently.</div>
+
+  <h3>The "Use LLM" Block — the workhorse</h3>
+  <table>
+    <tr><th>Component</th><th>What you configure</th></tr>
+    <tr><td><strong>Prompt</strong></td><td>Instructions and prompts that guide the LLM's behavior</td></tr>
+    <tr><td><strong>Tool Use</strong></td><td>Tools the LLM can use to access the Ontology and non-native LLM capabilities (e.g., Query Objects)</td></tr>
+    <tr><td><strong>Output</strong></td><td>Various data types, including Foundry-specific ones (Object, Object List, Object Set, Ontology Edit)</td></tr>
+  </table>
+
+  <h3>The Query Objects Tool (referenced in the course exercise)</h3>
+  <div class="concept ai">
+    A tool you grant a Use LLM Block so it can fetch Object Sets at runtime, traverse links, and aggregate. In the course exercise: get all Employees, traverse to Work Orders, find the Employee with the fewest assigned. The LLM picks the assignee using domain logic in the prompt.
+  </div>
+
+  <h3>Course exercise — high-yield pattern</h3>
+  <ol>
+    <li><strong>Function:</strong> <code>[yourName] Propose Assignee</code></li>
+    <li><strong>Input:</strong> Object: <code>[yourName] Issue</code></li>
+    <li><strong>Use LLM Block prompt logic:</strong>
+      <ul>
+        <li>Issues with "Refurbishment" or "Replacement" type → assign to Ride Mechanic role</li>
+        <li>Then assign to the Employee with the least historical assigned Work Orders</li>
+      </ul>
+    </li>
+    <li><strong>Tools given:</strong> Query Objects (to traverse Employees → Work Orders)</li>
+    <li><strong>Output type:</strong> Object (not String — default is String, override it)</li>
+    <li>Save and publish</li>
+  </ol>
+
+  <div class="gotcha">Course-noted compatibility issue (Sept 2025): AIP Logic <em>cannot</em> pass geopoint parameters to an Action. Course workaround: remove the geopoint rule and parameter from the Action. The test may ask "what's a known incompatibility between AIP Logic and Action parameters?" — geopoint is the answer.</div>
+
+  <div class="tia">In DON TIA, an AIP Logic function could ingest a free-text billet description, semantically search MOS Manual sections in the Ontology, and recommend the closest-fit MOS. Same pattern as the course exercise, applied to billet-to-MOS matching.</div>
+
+  <details class="quiz">
+    <summary>Self-check: 6 questions</summary>
+    <div class="qa">
+      <ol>
+        <li>What is AIP Logic in one sentence?<div class="ans">A no-code function builder with support for LLMs that transforms inputs into outputs using composable blocks.</div></li>
+        <li>What's the output of a Semantic Search Block?<div class="ans">An Object Set — the top n most semantically similar objects to the query.</div></li>
+        <li>Three things you configure in a Use LLM Block?<div class="ans">Prompt, Tool Use, Output type.</div></li>
+        <li>Output types AIP Logic supports beyond primitives?<div class="ans">Arrays, structs, Objects, Object Lists, Object Sets, Ontology Edits.</div></li>
+        <li>What's the Query Objects Tool?<div class="ans">A tool you grant an LLM block so it can fetch Object Sets at runtime, traverse links, and aggregate — gives the LLM live Ontology access.</div></li>
+        <li>Known incompatibility between AIP Logic and Actions (Sept 2025)?<div class="ans">AIP Logic cannot pass geopoint parameters to an Action. Workaround: remove the geopoint parameter from the Action.</div></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<!-- =================== COURSE 6 MODULE 3: AUTOMATING =================== -->
+<section class="module" id="c6m3">
+  <h2><span class="tag tag-ai">Course 6 · M3</span> Automating workflows</h2>
+  <div class="module-meta">Automate · event/schedule triggers · Actions in AIP Logic · always-on rules</div>
+
+  <h3>What Automate is</h3>
+  <div class="concept ai">
+    <span class="term">Automate</span> is the in-platform automation and orchestration engine for <strong>event- or schedule-driven</strong> automations. It executes actions, updates data, and notifies teams. Interoperable with Ontology Objects, Actions, AIP Logic, and Notepad.
+  </div>
+
+  <h3>Three usage patterns</h3>
+  <table>
+    <tr><th>Pattern</th><th>What it does</th><th>Examples</th></tr>
+    <tr><td><strong>Workflow Automations</strong></td><td>"Always-on" rules that listen for events (schedule or ontology/data changes) and automatically take an action</td><td>Auto-approve work, update object status, backfill fixes, quality checks</td></tr>
+    <tr><td><strong>Alerts &amp; Operational Responses</strong></td><td>Notify people or systems when conditions are met</td><td>Send email alerts, post to channels, send reports, open incidents/tickets</td></tr>
+    <tr><td><strong>Orchestrated Processes</strong></td><td>Chain steps and handoffs across apps and teams without manual coordination</td><td>QA pass → submit Action → update records → notify teams</td></tr>
+  </table>
+
+  <h3>Conditions — what can trigger an Automation</h3>
+  <ul>
+    <li><strong>Time-based</strong> — at a scheduled date/time</li>
+    <li><strong>Ontology-based</strong> — when an Object property or link changes</li>
+    <li><strong>Time-Series-based</strong> — when a streaming metric crosses a threshold</li>
+    <li><strong>Stream-based</strong> — when new data arrives via a stream</li>
+    <li>Automations can also <strong>trigger other Automations</strong> (chained workflows)</li>
+  </ul>
+
+  <h3>Effects — what an Automation does when fired</h3>
+  <div class="concept ai">
+    Three types of effects:
+    <ol>
+      <li><strong>Ontology Actions</strong> — fire an Action Type</li>
+      <li><strong>AIP Logic Functions</strong> — invoke a logic function (this is where AI gets injected into automation)</li>
+      <li><strong>Notifications</strong> — alert users / channels / external systems</li>
+    </ol>
+    <strong>One Automation can have multiple effects</strong> chained in sequence.
+  </div>
+
+  <h3>Actions in AIP Logic vs. Actions in Automate</h3>
+  <div class="concept ai">
+    Actions can be invoked two ways inside an AIP Logic function:
+    <ul>
+      <li><strong>As a Tool</strong> given to an LLM (the model decides when to call it within guardrails)</li>
+      <li><strong>In its own dedicated Block</strong> (deterministic — the function flow explicitly fires it)</li>
+    </ul>
+  </div>
+
+  <h3>The full pipeline (memorize the shape)</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#c91e54"/>
+        </marker>
+      </defs>
+      <!-- Conditions -->
+      <rect x="20" y="40" width="180" height="120" rx="10" fill="#ffe6ee" stroke="#c91e54" stroke-width="2"/>
+      <text x="110" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#c91e54">CONDITIONS</text>
+      <text x="110" y="88" text-anchor="middle" font-size="11" fill="#0f1c2e">Time</text>
+      <text x="110" y="106" text-anchor="middle" font-size="11" fill="#0f1c2e">Ontology change</text>
+      <text x="110" y="124" text-anchor="middle" font-size="11" fill="#0f1c2e">Time-series threshold</text>
+      <text x="110" y="142" text-anchor="middle" font-size="11" fill="#0f1c2e">Stream event</text>
+
+      <!-- Arrow -->
+      <line x1="200" y1="100" x2="270" y2="100" stroke="#c91e54" stroke-width="2" marker-end="url(#arrow6)"/>
+
+      <!-- Automate -->
+      <rect x="280" y="40" width="160" height="120" rx="10" fill="#c91e54" stroke="#c91e54" stroke-width="2"/>
+      <text x="360" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">AUTOMATE</text>
+      <text x="360" y="95" text-anchor="middle" font-size="11" fill="#fff">Listens for conditions</text>
+      <text x="360" y="113" text-anchor="middle" font-size="11" fill="#fff">Fires effects</text>
+      <text x="360" y="135" text-anchor="middle" font-size="10" font-style="italic" fill="#fff">in-platform engine</text>
+
+      <!-- Arrow -->
+      <line x1="440" y1="100" x2="510" y2="100" stroke="#c91e54" stroke-width="2" marker-end="url(#arrow6)"/>
+
+      <!-- Effects -->
+      <rect x="520" y="40" width="180" height="120" rx="10" fill="#ffe6ee" stroke="#c91e54" stroke-width="2"/>
+      <text x="610" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#c91e54">EFFECTS</text>
+      <text x="610" y="92" text-anchor="middle" font-size="11" fill="#0f1c2e">Ontology Action</text>
+      <text x="610" y="112" text-anchor="middle" font-size="11" fill="#0f1c2e">AIP Logic Function</text>
+      <text x="610" y="132" text-anchor="middle" font-size="11" fill="#0f1c2e">Notification</text>
+
+      <text x="360" y="200" text-anchor="middle" font-size="11" fill="#5a6b80" font-style="italic">One Automation can chain multiple Effects · Automations can trigger other Automations</text>
+    </svg>
+    <div class="caption">Automate: condition listeners → effects engine</div>
+  </div>
+
+  <div class="gotcha">Don't confuse Automate with Pipeline Builder schedules. Pipeline schedules build datasets on time/event triggers. Automate fires <em>Ontology-side</em> effects (Actions, AIP Logic, notifications). Different layer of the stack.</div>
+
+  <div class="tia">For DON TIA, an Automate rule could watch the Critical Vacancy Risk score across Billets and: (a) fire an AIP Logic function to draft a backfill recommendation, (b) fire an Action to assign the recommendation to MMEA, (c) notify the Unit's S-1. All in one chained Automation.</div>
+
+  <details class="quiz">
+    <summary>Self-check: 5 questions</summary>
+    <div class="qa">
+      <ol>
+        <li>What is Automate?<div class="ans">The in-platform automation and orchestration engine for event- or schedule-driven workflows.</div></li>
+        <li>Four condition types?<div class="ans">Time, Ontology, Time-series, Stream. Plus chained Automations triggering other Automations.</div></li>
+        <li>Three effect types?<div class="ans">Ontology Actions, AIP Logic Functions, Notifications.</div></li>
+        <li>Two ways an Action can be invoked from AIP Logic?<div class="ans">As a Tool given to an LLM (model chooses when), or in its own dedicated Block (deterministic firing).</div></li>
+        <li>Difference between Pipeline Builder schedules and Automate?<div class="ans">Pipeline schedules build datasets on time/event triggers (data layer). Automate fires Ontology-side effects — Actions, AIP Logic, notifications (operational layer). Different layer of the stack.</div></li>
+      </ol>
+    </div>
+  </details>
+</section>
+
 <!-- =================== AIP LOGIC FUNCTIONS =================== -->
 <section class="module" id="aip-logic">
   <h2><span class="tag tag-ai">Week 3 live</span> AIP Logic functions</h2>
@@ -2149,6 +2424,9 @@
   <dl class="glossary">
     <dt>Action Type</dt><dd>A defined verb that mutates the Ontology. Has Rules, Parameters, Security &amp; Submission Criteria.</dd>
     <dt>AIP</dt><dd>Palantir's AI Platform. AI capabilities grounded in the Ontology.</dd>
+    <dt>AIP Logic</dt><dd>No-code function builder with LLM support. Composed of Blocks. Inputs → Outputs.</dd>
+    <dt>AIP Logic Block</dt><dd>A building unit of an AIP Logic function. Types include Semantic Search, Use LLM, Action, and others.</dd>
+    <dt>Automate</dt><dd>In-platform automation/orchestration engine. Listens for conditions (time, ontology, time-series, stream) and fires effects (Actions, AIP Logic, notifications).</dd>
     <dt>AIP Agent Studio</dt><dd>Application for developing AI Agents.</dd>
     <dt>AIP Assist</dt><dd>In-platform AI helper for builders.</dd>
     <dt>AIP Logic</dt><dd>No-code authoring for AI functions.</dd>
@@ -2247,6 +2525,14 @@
     <li><strong>The 5 Levels.</strong> Data Processing (0) → Search/Viz (1) → Decision Guidance (2) → Feedback Loops (3) → Automation (4). Lower levels enable higher ones; higher isn't always better.</li>
     <li><strong>Where to add Project security.</strong> Project-level permissions for view/edit. Ontology roles for object/property/action access. Dynamic security for row-level. Action submission criteria for "can this fire now?" Defense in depth.</li>
     <li><strong>Branches in Foundry.</strong> Git-style. Develop on a branch, merge to main. The Ontology branches alongside resources.</li>
+    <li><strong>Three PDF parsing transforms.</strong> Raw Text · OCR · Layout Aware. Layout Aware is the one for charts/tables. OCR is the one for scans.</li>
+    <li><strong>Embedding Object Type — required fields.</strong> Embedding property (must be flagged in Ontology Manager), original non-embedded text, primary key. Page number is optional.</li>
+    <li><strong>Semantic Search Block output.</strong> Object Set — the top n most semantically similar objects.</li>
+    <li><strong>AIP Logic + geopoint Action parameter.</strong> Known incompatibility (Sept 2025) — AIP Logic cannot pass geopoint parameters to an Action. Workaround: remove the geopoint parameter from the Action.</li>
+    <li><strong>Automate condition types.</strong> Time · Ontology · Time-series · Stream. Plus Automations triggering other Automations.</li>
+    <li><strong>Automate effect types.</strong> Ontology Action · AIP Logic Function · Notification. One Automation can chain multiple effects.</li>
+    <li><strong>Pipeline schedules vs. Automate.</strong> Pipeline schedules build datasets (data layer). Automate fires Ontology-side effects (operational layer).</li>
+    <li><strong>Two ways an Action runs inside AIP Logic.</strong> As a Tool the LLM may call, or in its own dedicated Block (deterministic).</li>
   </ol>
 
   <div class="why">If you can recite items 1, 2, 8, 17, 18, 19, 20, 21 from memory cold, you're well past a passing score. Drill those.</div>
